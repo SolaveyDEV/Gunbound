@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.vite/
+.venv/
+*.tsbuildinfo
+.DS_Store
+
+# Local calibration source files and editor-only settings
+ImagenesMapas/
+src/mapImagesCalibracion/
+src/mapaMetamineCalibracion
+src/imagenes
+.vscode/

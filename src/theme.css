@@ -1,0 +1,172 @@
+html[data-theme='light'] {
+  color-scheme: light;
+  color: #23312f;
+  background: #edf2ef;
+}
+
+html[data-theme='light'] body {
+  color: #23312f;
+  background: radial-gradient(ellipse at 50% -20%, #ffffff 0%, #edf2ef 60%);
+}
+
+html[data-theme='light'] .topbar { border-color: #cbd6d1; }
+html[data-theme='light'] .brand h1,
+html[data-theme='light'] .panelHead h3,
+html[data-theme='light'] .empty strong { color: #263834; }
+html[data-theme='light'] .eyebrow,
+html[data-theme='light'] .intro p,
+html[data-theme='light'] .fieldLabel,
+html[data-theme='light'] .sectionLine,
+html[data-theme='light'] .unit,
+html[data-theme='light'] .rangeHead label,
+html[data-theme='light'] .rangeEnds,
+html[data-theme='light'] .legend,
+html[data-theme='light'] .mapLegend,
+html[data-theme='light'] footer { color: #65756f; }
+html[data-theme='light'] .kicker,
+html[data-theme='light'] .step,
+html[data-theme='light'] .live,
+html[data-theme='light'] .intro h2 em,
+html[data-theme='light'] .windAngleReadout strong { color: #167257; }
+
+html[data-theme='light'] .panel,
+html[data-theme='light'] .stat {
+  background: linear-gradient(145deg, #ffffff, #f7faf8);
+  border-color: #d3ddd8;
+  box-shadow: 0 8px 24px #263b3210;
+}
+
+html[data-theme='light'] .iconBtn,
+html[data-theme='light'] .secondaryAction,
+html[data-theme='light'] .solutionRow,
+html[data-theme='light'] .selectWrap select,
+html[data-theme='light'] .coordinateValue,
+html[data-theme='light'] .numberInput,
+html[data-theme='light'] .angleNumber,
+html[data-theme='light'] .windStrengthValue {
+  color: #2b3c37;
+  background: #f5f8f6;
+  border-color: #cbd7d1;
+}
+
+html[data-theme='light'] .iconBtn:hover,
+html[data-theme='light'] .secondaryAction:hover { border-color: #45977d; }
+html[data-theme='light'] .selectWrap select,
+html[data-theme='light'] .coordinateValue,
+html[data-theme='light'] .numberInput input,
+html[data-theme='light'] .angleNumber input,
+html[data-theme='light'] .windStrengthValue input { color: #263834; }
+html[data-theme='light'] .selectWrap svg,
+html[data-theme='light'] .coordinateValue small,
+html[data-theme='light'] .angleNumber small,
+html[data-theme='light'] .windStrengthValue span { color: #667770; }
+
+html[data-theme='light'] .segmented,
+html[data-theme='light'] .windControl {
+  background: #f1f5f2;
+  border-color: #d2dcd7;
+}
+
+html[data-theme='light'] .segmented button { color: #586b63; }
+html[data-theme='light'] .segmented button.selected {
+  color: #17684f;
+  background: #d8efe5;
+  box-shadow: inset 0 0 0 1px #8ac8ae;
+}
+
+html[data-theme='light'] .directionReadout {
+  color: #526d61;
+  background: #e4f2e9;
+}
+html[data-theme='light'] .directionReadout strong { color: #17684f; }
+html[data-theme='light'] .notice {
+  color: #79551f;
+  background: #fff5df;
+  border-color: #ead29a;
+}
+html[data-theme='light'] .resetBtn { color: #64746e; }
+html[data-theme='light'] .resetBtn:hover { color: #263834; }
+
+html[data-theme='light'] .graph {
+  background: #f8faf9;
+  border-color: #d2dcd7;
+}
+html[data-theme='light'] .graph svg pattern path { stroke: #cbd6d0; }
+html[data-theme='light'] .graph svg > line { stroke: #8b9b94; }
+html[data-theme='light'] .graph svg text { fill: #65756f; }
+html[data-theme='light'] .graph svg circle[stroke='#ffbd69'] { stroke: #a9661c; }
+html[data-theme='light'] .graph svg circle[fill='#ffbd69'] { fill: #a9661c; }
+html[data-theme='light'] .graph svg line[stroke='#ffbd69'] { stroke: #a9661c; }
+html[data-theme='light'] .trajectoryPrompt {
+  color: #52645d;
+  background: #f8faf9dd;
+}
+html[data-theme='light'] .legendNote { color: #65756f; }
+
+html[data-theme='light'] .stat > span,
+html[data-theme='light'] .stat strong { color: #2b3c37; }
+html[data-theme='light'] .stat strong small,
+html[data-theme='light'] .solutionRow small,
+html[data-theme='light'] .rank { color: #65756f; }
+html[data-theme='light'] .statBar { background: #dce5e0; }
+html[data-theme='light'] .solutionRow:hover,
+html[data-theme='light'] .solutionRow.active {
+  background: #e9f4ed;
+  border-color: #77b89c;
+}
+html[data-theme='light'] .accuracy { color: #596c63; }
+html[data-theme='light'] .empty p { color: #65756f; }
+html[data-theme='light'] .emptyIcon { background: #e1eee8; }
+
+html[data-theme='light'] .fixedAngleResult {
+  background: linear-gradient(130deg, #e8f5ed, #f4f8f5);
+  border-color: #a9d2b8;
+}
+html[data-theme='light'] .fixedAngleResult.warning {
+  background: linear-gradient(130deg, #fff4df, #fbf8f1);
+  border-color: #e4c98e;
+}
+html[data-theme='light'] .fixedAngleTitle,
+html[data-theme='light'] .fixedAngleResult p,
+html[data-theme='light'] .fixedAngleResult p b { color: #354940; }
+html[data-theme='light'] .message {
+  color: #1d644d;
+  background: #e5f4eb;
+  border-color: #a7d7b8;
+}
+html[data-theme='light'] .message.warningMessage {
+  color: #79551f;
+  background: #fff5df;
+  border-color: #e4c98e;
+}
+
+html[data-theme='light'] .windDialFace { fill: #f2f6f3; stroke: #cbd8d1; }
+html[data-theme='light'] .windDialRing { fill: #e8efeb; stroke: #aebdb5; }
+html[data-theme='light'] .windTick { stroke: #86978f; }
+html[data-theme='light'] .windTick.major { stroke: #455951; }
+html[data-theme='light'] .windDegree { fill: #607269; }
+html[data-theme='light'] .windDegree.cardinal { fill: #30453b; }
+html[data-theme='light'] .windCardinal { fill: #20785e; }
+html[data-theme='light'] .windDialCenter { fill: #30453b; stroke: #f2f6f3; }
+html[data-theme='light'] .windPointer { stroke: #168461; }
+html[data-theme='light'] .windPointerTip { fill: #a9661c; stroke: #74420f; }
+html[data-theme='light'] .windAngleReadout span,
+html[data-theme='light'] .windInstruction,
+html[data-theme='light'] .windStrengthEnds { color: #65756f; }
+html[data-theme='light'] .windReference {
+  background: #f8faf9;
+  border-color: #d2dcd7;
+}
+html[data-theme='light'] .windReference span { color: #65756f; }
+
+html[data-theme='light'] .mapFrame { border-color: #bbc9c1; }
+html[data-theme='light'] .mapSelectLabel { color: #65756f; }
+html[data-theme='light'] .mapLegend .mapScale { color: #65756f; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-theme] body,
+  html[data-theme] .panel,
+  html[data-theme] .stat,
+  html[data-theme] .graph,
+  html[data-theme] .iconBtn { transition: background-color .18s ease, color .18s ease, border-color .18s ease; }
+}
