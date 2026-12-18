@@ -65,7 +65,7 @@ export default function MapStage({ mapId, maps, player, enemy, onMapChange, onMo
     <div
       className="mapFrame"
       ref={frame}
-      style={{ aspectRatio: `${activeMap.imageWidth} / ${activeMap.imageHeight}` }}
+      style={{ aspectRatio: `${activeMap.imageWidth} / ${activeMap.imageHeight * 1.5}` }}
       onPointerMove={moveMarker}
       onPointerUp={stopDragging}
       onPointerCancel={stopDragging}

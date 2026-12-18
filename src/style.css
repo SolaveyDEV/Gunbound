@@ -16,3 +16,10 @@ html{min-width:320px;min-height:100%;-webkit-text-size-adjust:100%;text-size-adj
 @media(max-width:380px){.shell{padding-inline:max(9px,env(safe-area-inset-left)) max(9px,env(safe-area-inset-right))}.controls{padding:13px}.panelHead h3{font-size:14px}.panelHead .tag{padding:5px}.windControl{grid-template-columns:minmax(0,1fr)}.windDial{max-width:220px}.windStrengthColumn{display:grid;grid-template-columns:1fr 1fr;column-gap:8px}.windStrengthTop,.windStrengthSlider,.windStrengthEnds{grid-column:1/-1}.windReference{margin-top:7px}.windInstruction{align-self:center}.mapHead{flex-wrap:wrap}.mapHead .tag{margin-left:auto}.solutionRow{grid-template-columns:20px repeat(3,minmax(0,1fr))}.solutionRow b{font-size:10px}.solutionRow small{font-size:6px}.accuracy{display:none}.rank{font-size:8px}.statsGrid{gap:6px}.stat{padding:8px}.stat strong{font-size:15px}.mapLegend span{font-size:7px}}
 @media(orientation:landscape) and (max-height:500px) and (max-width:950px){.topbar{min-height:56px}.intro{padding:14px 0}.intro h2{font-size:29px}.introMark{display:none}.layout{grid-template-columns:minmax(250px,36vw) minmax(0,1fr)}.controls{order:0}.mainCol{order:0}.graph svg{max-height:45vh}.mapPanel{padding:12px}.windDial{max-width:180px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.layout{grid-template-areas:"map map" "controls main"}
+.layout>.mapPanel{grid-area:map}
+.controls{grid-area:controls}
+.mainCol{grid-area:main}
+@media(max-width:700px){.layout{grid-template-areas:"map" "controls" "main"}}
+@media(orientation:landscape) and (max-height:500px) and (max-width:950px){.layout{grid-template-areas:"map map" "controls main"}}
+.mapFrame{min-height:clamp(170px,48vw,230px)}

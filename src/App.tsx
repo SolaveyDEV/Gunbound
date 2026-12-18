@@ -72,6 +72,7 @@ function App(){
     </header>
     <section className="intro"><div><div className="kicker">HERRAMIENTA DE PRECISIÓN</div><h2>Calcula. Ajusta. <em>Impacta.</em></h2><p>Simula trayectorias y encuentra combinaciones de ángulo y potencia según el móvil, la distancia y el viento.</p></div><div className="introMark"><Activity size={42}/><span>SIMULACIÓN<br/>2D</span></div></section>
     <div className="layout">
+      <MapStage mapId={v.mapId} maps={Object.values(MAP_CALIBRATIONS)} player={v.playerPosition} enemy={v.enemyPosition} onMapChange={mapId=>update('mapId',mapId)} onMove={moveMarker}/>
       <aside className="panel controls">
         <div className="panelHead"><div><span className="step">01 / CONFIGURACIÓN</span><h3>Parámetros del tiro</h3></div><Target size={20}/></div>
         <label className="fieldLabel">MÓVIL</label>
@@ -98,7 +99,12 @@ function App(){
         <button className="resetBtn" onClick={reset}>Restablecer parámetros</button>
       </aside>
       <section className="mainCol">
-        <MapStage mapId={v.mapId} maps={Object.values(MAP_CALIBRATIONS)} player={v.playerPosition} enemy={v.enemyPosition} onMapChange={mapId=>update('mapId',mapId)} onMove={moveMarker}/>
+        <div className="statsGrid">
+          <div className="stat"><span>ÁNGULO ACTUAL</span><strong>{n(active.angle,0)}<small>°</small></strong><div className="statBar"><i style={{width:`${active.angle/90*100}%`}}/></div></div>
+          <div className="stat"><span>POTENCIA CALCULADA</span><strong>{hasCalculatedShot?n(active.power,3):'—'}<small>{hasCalculatedShot?' barras':''}</small></strong><div className="statBar"><i style={{width:hasCalculatedShot?`${active.power/4*100}%`:'0%'}}/></div></div>
+          <div className="stat"><span>DISTANCIA AL OBJETIVO</span><strong>{hasCalculatedShot?n(active.miss,2):'—'}<small>{hasCalculatedShot?' u.':''}</small></strong><div className="statBar"><i className={active.miss<8?'good':''} style={{width:hasCalculatedShot?`${Math.max(2,100-Math.min(100,active.miss/Math.max(1,Math.abs(targetX))*100))}%`:'0%'}}/></div></div>
+          <div className="stat"><span>TIEMPO DE VUELO</span><strong>{hasCalculatedShot?Math.max(0,active.trajectory.length-1):'—'}<small>{hasCalculatedShot?' pasos':''}</small></strong><div className="statBar"><i style={{width:hasCalculatedShot?`${Math.min(100,(active.trajectory.length-1)/600*100)}%`:'0%'}}/></div></div>
+        </div>
         <div className="panel graphPanel">
           <div className="panelHead graphHead"><div><span className="step">02 / SIMULACIÓN EN TIEMPO REAL</span><h3>Trayectoria del proyectil</h3></div><span className="tag">VISTA 2D</span></div>
           <div className="graph">
@@ -116,12 +122,6 @@ function App(){
             {!hasCalculatedShot&&<div className="trajectoryPrompt">Elige el ángulo deseado y pulsa «Calcular potencia» para ver la trayectoria.</div>}
           </div>
           <div className="legend"><span><i className="trajectoryDot"/> Trayectoria calculada</span><span><i className="targetDot"/> Objetivo</span><span className="legendNote">Escala relativa · unidades del modelo</span></div>
-        </div>
-        <div className="statsGrid">
-          <div className="stat"><span>ÁNGULO ACTUAL</span><strong>{n(active.angle,0)}<small>°</small></strong><div className="statBar"><i style={{width:`${active.angle/90*100}%`}}/></div></div>
-          <div className="stat"><span>POTENCIA CALCULADA</span><strong>{hasCalculatedShot?n(active.power,3):'—'}<small>{hasCalculatedShot?' barras':''}</small></strong><div className="statBar"><i style={{width:hasCalculatedShot?`${active.power/4*100}%`:'0%'}}/></div></div>
-          <div className="stat"><span>DISTANCIA AL OBJETIVO</span><strong>{hasCalculatedShot?n(active.miss,2):'—'}<small>{hasCalculatedShot?' u.':''}</small></strong><div className="statBar"><i className={active.miss<8?'good':''} style={{width:hasCalculatedShot?`${Math.max(2,100-Math.min(100,active.miss/Math.max(1,Math.abs(targetX))*100))}%`:'0%'}}/></div></div>
-          <div className="stat"><span>TIEMPO DE VUELO</span><strong>{hasCalculatedShot?Math.max(0,active.trajectory.length-1):'—'}<small>{hasCalculatedShot?' pasos':''}</small></strong><div className="statBar"><i style={{width:hasCalculatedShot?`${Math.min(100,(active.trajectory.length-1)/600*100)}%`:'0%'}}/></div></div>
         </div>
         {fixedAngleResult&&<div className={`fixedAngleResult ${fixedAngleResult.withinLimit.miss<=5?'valid':'warning'}`}>
           <div className="fixedAngleTitle"><strong>RESULTADO PARA {n(v.angle,1)}°</strong><span>{fixedAngleResult.withinLimit.miss<=5?'DENTRO DEL LÍMITE':'MEJOR TIRO POSIBLE'}</span></div>
