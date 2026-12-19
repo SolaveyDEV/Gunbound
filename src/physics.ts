@@ -112,38 +112,29 @@ export function findSolutions(base:Params, angleMin=5, angleMax=85):Candidate[] 
 }
 
 export function findQuickShots(base:Params, angleMin:number, angleMax:number):Candidate[] {
-  const validByAngle:Candidate[]=[]
-  let bestMiss:Candidate|null=null
+  const bestByAngle:Candidate[]=[]
 
   for(let angle=angleMin;angle<=angleMax;angle+=1){
-    let bestValid:Candidate|null=null
+    let bestForAngle:Candidate|null=null
     for(let centiPower=5;centiPower<=400;centiPower+=1){
       const power=centiPower/100
       const simulation=simulate({...base,angle,power},false)
       const candidate:Candidate={angle,power,miss:simulation.miss,trajectory:simulation.points,closest:simulation.closest}
-      const candidateHalfDistance=distanceToHalfBar(power)
-
-      if(!bestMiss||candidate.miss<bestMiss.miss||
-        (candidate.miss===bestMiss.miss&&(
-          candidateHalfDistance<distanceToHalfBar(bestMiss.power)||
-          (candidateHalfDistance===distanceToHalfBar(bestMiss.power)&&candidate.angle>bestMiss.angle)
-        ))){
-        bestMiss=candidate
-      }
-
-      if(candidate.miss<=5){
-        const bestHalfDistance=bestValid?distanceToHalfBar(bestValid.power):Infinity
-        if(candidateHalfDistance<bestHalfDistance||
-          (candidateHalfDistance===bestHalfDistance&&candidate.miss<(bestValid?.miss??Infinity))){
-          bestValid=candidate
-        }
+      if(!bestForAngle||candidate.miss<bestForAngle.miss||
+        (candidate.miss===bestForAngle.miss&&distanceToHalfBar(candidate.power)<distanceToHalfBar(bestForAngle.power))){
+        bestForAngle=candidate
       }
     }
-    if(bestValid) validByAngle.push(bestValid)
+    if(bestForAngle) bestByAngle.push(bestForAngle)
   }
 
-  const selected=validByAngle.length?validByAngle.reverse():bestMiss?[bestMiss]:[]
-  return selected.map(candidate=>{
+  bestByAngle.sort((a,b)=>
+    a.miss-b.miss||
+    b.angle-a.angle||
+    distanceToHalfBar(a.power)-distanceToHalfBar(b.power)
+  )
+
+  return bestByAngle.map(candidate=>{
     const simulation=simulate({...base,angle:candidate.angle,power:candidate.power})
     return {...candidate,trajectory:simulation.points,closest:simulation.closest,miss:simulation.miss}
   })
