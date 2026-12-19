@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Activity, Crosshair, RotateCcw, Target, Zap, ChevronDown, Save, Info, Sun, Moon } from 'lucide-react'
-import { mobiles, simulate, findSolutions, findPowerForAngle, type Params, type Candidate, type FixedAngleSolution } from './physics'
+import { mobiles, simulate, findSolutions, findPowerForAngle, findQuickShots, type Params, type Candidate, type FixedAngleSolution } from './physics'
 import MapStage, { type MapPosition } from './MapStage'
 import WindCompass from './WindCompass'
 import { MAP_CALIBRATIONS, mapDeltaToModelUnits } from './mapCalibration'
@@ -61,6 +61,21 @@ function App(){
     else if(fixed.unrestricted.power>4&&fixed.unrestricted.miss<=5) setMessage(`No es posible acertar con ${n(v.angle,1)}° dentro del límite: el modelo estima ${n(fixed.unrestricted.power,2)} barras (máximo 4). Prueba uno de los ángulos recomendados.`)
     else setMessage(`No se encontró un impacto preciso con ${n(v.angle,1)}° y hasta 4 barras. Se muestra la mejor potencia posible y otros ángulos recomendados.`)
   }
+  const calculateQuickShot=(angleMin:number,angleMax:number,label:string)=>{
+    setMessage(`Buscando disparo rápido ${label.toLowerCase()}…`)
+    const found=findQuickShots(params,angleMin,angleMax)
+    if(!found.length){
+      setSolution(null);setFixedAngleResult(null);setHasCalculatedShot(false);setSolutions([]);setShowAll(false)
+      setMessage(`No se encontró una trayectoria en el rango ${angleMin}°–${angleMax}°.`)
+      return
+    }
+    const [selected,...alternatives]=found
+    setV(old=>({...old,angle:n(selected.angle,2),power:n(selected.power,3)}))
+    setSolution(selected);setFixedAngleResult(null);setHasCalculatedShot(true);setSolutions(alternatives);setShowAll(true)
+    setMessage(selected.miss<=5
+      ?`Disparo rápido ${label.toLowerCase()}: ${n(selected.angle,0)}° y ${n(selected.power,2)} barras. Se eligió el ángulo más alto con impacto preciso y la potencia más cercana a .5.`
+      :`No hay impacto preciso (≤5 u.) en ${angleMin}°–${angleMax}°. Se muestra el tiro con menor error: ${n(selected.angle,0)}° y ${n(selected.power,2)} barras.`)
+  }
   const apply=(c:Candidate)=>{setV(old=>({...old,angle:n(c.angle,2),power:n(c.power,3)}));setSolution(c);setFixedAngleResult(null);setHasCalculatedShot(true);setMessage('Recomendación aplicada.')}
   const save=()=>{localStorage.setItem('gbwc-config',JSON.stringify(v));setMessage('Configuración guardada en este navegador.')}
   const load=()=>{try{const x=JSON.parse(localStorage.getItem('gbwc-config')||'null');if(x){setV({...initial,...x,angle:Math.max(1,Math.min(89,Math.round(Number(x.angle)||initial.angle)))});setSolution(null);setSolutions([]);setFixedAngleResult(null);setHasCalculatedShot(false);setMessage('Configuración cargada.')}else setMessage('No hay configuración guardada.')}catch{setMessage('No se pudo leer la configuración guardada.')}}
@@ -90,6 +105,12 @@ function App(){
           {(['auto','left','right'] as const).map(mode=><button type="button" className={v.directionMode===mode?'selected':''} key={mode} onClick={()=>update('directionMode',mode)}>{mode==='auto'?'AL OBJETIVO':mode==='left'?'← IZQUIERDA':'DERECHA →'}</button>)}
         </div>
         <div className="directionReadout">DIRECCIÓN INICIAL <strong>{direction===1?'→ DERECHA':'← IZQUIERDA'}{v.directionMode==='auto'?' · AUTO':''}</strong></div>
+        <div className="sectionLine"><span>DISPARO RÁPIDO</span><span className="unit">ángulo alto + potencia cerca de .5</span></div>
+        <div className="quickShotGrid" role="group" aria-label="Cálculo automático de disparo rápido">
+          <button type="button" className="quickShotBtn" onClick={()=>calculateQuickShot(70,89,'alto')}><strong>ALTO</strong><small>70°–89°</small></button>
+          <button type="button" className="quickShotBtn" onClick={()=>calculateQuickShot(50,69,'medio')}><strong>MEDIO</strong><small>50°–69°</small></button>
+          <button type="button" className="quickShotBtn" onClick={()=>calculateQuickShot(1,49,'bajo')}><strong>BAJO</strong><small>1°–49°</small></button>
+        </div>
         <div className="sectionLine"><span>VIENTO</span><span className="unit">según la brújula del juego</span></div>
         <WindCompass strength={v.wind} angle={v.windAngle} onStrengthChange={value=>update('wind',value)} onAngleChange={value=>update('windAngle',value)}/>
         <div className="sectionLine"><span>ÁNGULO DESEADO</span><span className="unit">potencia calculada por la app</span></div>

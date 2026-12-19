@@ -24,13 +24,13 @@ export type Params = { mobile:Mobile; angle:number; power:number; wind:number; w
 export type Point = {x:number;y:number}
 export type Simulation = {points:Point[]; closest:Point; miss:number; landing:Point|null; steps:number}
 
-export function simulate(p:Params):Simulation {
+export function simulate(p:Params,captureTrajectory=true):Simulation {
   const a=p.angle*Math.PI/180, wa=p.windAngle*Math.PI/180
   const internalPower=p.power/4*p.mobile.maxPower
   let x=0,y=0,vx=internalPower/50*Math.cos(a)*p.direction,vy=internalPower/50*Math.sin(a)
   const ax=p.wind*Math.cos(wa)/100, ay=(-p.mobile.gravity+p.wind*Math.sin(wa))/100
-  const points:Point[]=[{x,y}]
-  let closest={x,y}, miss=Infinity, landing:Point|null=null
+  const points:Point[]=captureTrajectory?[{x,y}]:[]
+  let closest={x,y}, miss=Infinity, landing:Point|null=null, steps=0
   for(let i=0;i<p.maxSteps;i++){
     const previousX=x, previousY=y
     x+=vx; y+=vy
@@ -40,16 +40,22 @@ export function simulate(p:Params):Simulation {
     const nearest={x:previousX+projection*segmentX,y:previousY+projection*segmentY}
     const d=Math.hypot(nearest.x-p.targetX,nearest.y-p.targetY)
     if(d<miss){miss=d;closest=nearest}
-    points.push({x,y})
+    if(captureTrajectory) points.push({x,y})
+    steps+=1
     if(y<Math.min(0,p.targetY) && i>0){landing={x,y};break}
     vx+=ax; vy+=ay
     if(!Number.isFinite(x+y+vx+vy)||Math.abs(x)>100000||Math.abs(y)>100000) break
   }
-  return {points,closest,miss,landing,steps:points.length-1}
+  return {points,closest,miss,landing,steps}
 }
 
 export type Candidate={angle:number;power:number;miss:number;trajectory:Point[];closest:Point}
 export type FixedAngleSolution={withinLimit:Candidate;unrestricted:Candidate}
+
+function distanceToHalfBar(power:number):number {
+  const nearestHalf=Math.max(0.5,Math.min(3.5,Math.round(power-0.5)+0.5))
+  return Math.abs(power-nearestHalf)
+}
 
 export function findPowerForAngle(base:Params,angle:number,maxUnrestrictedPower=12):FixedAngleSolution {
   let withinLimit:Candidate|null=null
@@ -103,4 +109,42 @@ export function findSolutions(base:Params, angleMin=5, angleMax=85):Candidate[] 
     if(unique.length>=8) break
   }
   return unique
+}
+
+export function findQuickShots(base:Params, angleMin:number, angleMax:number):Candidate[] {
+  const validByAngle:Candidate[]=[]
+  let bestMiss:Candidate|null=null
+
+  for(let angle=angleMin;angle<=angleMax;angle+=1){
+    let bestValid:Candidate|null=null
+    for(let centiPower=5;centiPower<=400;centiPower+=1){
+      const power=centiPower/100
+      const simulation=simulate({...base,angle,power},false)
+      const candidate:Candidate={angle,power,miss:simulation.miss,trajectory:simulation.points,closest:simulation.closest}
+      const candidateHalfDistance=distanceToHalfBar(power)
+
+      if(!bestMiss||candidate.miss<bestMiss.miss||
+        (candidate.miss===bestMiss.miss&&(
+          candidateHalfDistance<distanceToHalfBar(bestMiss.power)||
+          (candidateHalfDistance===distanceToHalfBar(bestMiss.power)&&candidate.angle>bestMiss.angle)
+        ))){
+        bestMiss=candidate
+      }
+
+      if(candidate.miss<=5){
+        const bestHalfDistance=bestValid?distanceToHalfBar(bestValid.power):Infinity
+        if(candidateHalfDistance<bestHalfDistance||
+          (candidateHalfDistance===bestHalfDistance&&candidate.miss<(bestValid?.miss??Infinity))){
+          bestValid=candidate
+        }
+      }
+    }
+    if(bestValid) validByAngle.push(bestValid)
+  }
+
+  const selected=validByAngle.length?validByAngle.reverse():bestMiss?[bestMiss]:[]
+  return selected.map(candidate=>{
+    const simulation=simulate({...base,angle:candidate.angle,power:candidate.power})
+    return {...candidate,trajectory:simulation.points,closest:simulation.closest,miss:simulation.miss}
+  })
 }
