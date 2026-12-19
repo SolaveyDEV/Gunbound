@@ -57,6 +57,18 @@ function distanceToHalfBar(power:number):number {
   return Math.abs(power-nearestHalf)
 }
 
+function distanceToWholeBar(power:number):number {
+  const nearestWhole=Math.max(1,Math.min(4,Math.round(power)))
+  return Math.abs(power-nearestWhole)
+}
+
+function compareQuickShots(a:Candidate,b:Candidate):number {
+  return a.miss-b.miss||
+    b.angle-a.angle||
+    distanceToWholeBar(a.power)-distanceToWholeBar(b.power)||
+    distanceToHalfBar(a.power)-distanceToHalfBar(b.power)
+}
+
 export function findPowerForAngle(base:Params,angle:number,maxUnrestrictedPower=12):FixedAngleSolution {
   let withinLimit:Candidate|null=null
   let unrestricted:Candidate|null=null
@@ -120,19 +132,14 @@ export function findQuickShots(base:Params, angleMin:number, angleMax:number):Ca
       const power=centiPower/100
       const simulation=simulate({...base,angle,power},false)
       const candidate:Candidate={angle,power,miss:simulation.miss,trajectory:simulation.points,closest:simulation.closest}
-      if(!bestForAngle||candidate.miss<bestForAngle.miss||
-        (candidate.miss===bestForAngle.miss&&distanceToHalfBar(candidate.power)<distanceToHalfBar(bestForAngle.power))){
+      if(!bestForAngle||compareQuickShots(candidate,bestForAngle)<0){
         bestForAngle=candidate
       }
     }
     if(bestForAngle) bestByAngle.push(bestForAngle)
   }
 
-  bestByAngle.sort((a,b)=>
-    a.miss-b.miss||
-    b.angle-a.angle||
-    distanceToHalfBar(a.power)-distanceToHalfBar(b.power)
-  )
+  bestByAngle.sort(compareQuickShots)
 
   return bestByAngle.map(candidate=>{
     const simulation=simulate({...base,angle:candidate.angle,power:candidate.power})
