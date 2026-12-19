@@ -131,6 +131,22 @@ export const MAP_CALIBRATIONS: Record<string, MapCalibration> = {
       { player: { x: 604, y: 247 }, impact: { x: 1058, y: 550 }, angle: 60, powerRange: [1, 1], wind: 0, windAngle: 34, direction: 1 },
     ],
   },
+  'dummy-slope-a': {
+    id: 'dummy-slope-a',
+    name: 'Dummy Slope A',
+    image: './maps/dummy-slope-a.png',
+    imageWidth: 3442,
+    imageHeight: 631,
+    modelUnitsPerImagePixel: 0.44,
+    calibrationNote: 'Calibración inicial independiente ajustada conjuntamente con cinco tiros de Aduka Shot 2; las X roja y azul se midieron por su intersección. El tiro 3 presenta mayor residuo frente al modelo. El terreno central es más bajo y no llega a los extremos del mapa.',
+    calibrationShots: [
+      { player: { x: 3119, y: 252.5 }, impact: { x: 503.5, y: 437 }, angle: 33, powerRange: [3, 3], wind: 23, windAngle: 352, direction: -1 },
+      { player: { x: 3180, y: 260 }, impact: { x: 2177.5, y: 453.5 }, angle: 83, powerRange: [4, 4], wind: 4, windAngle: 37, direction: -1 },
+      { player: { x: 2640.5, y: 429 }, impact: { x: 2212.5, y: 460.5 }, angle: 30, powerRange: [1, 1], wind: 4, windAngle: 37, direction: -1 },
+      { player: { x: 2633, y: 429 }, impact: { x: 980.5, y: 509 }, angle: 42, powerRange: [2, 2], wind: 14, windAngle: 202, direction: -1 },
+      { player: { x: 1884, y: 430 }, impact: { x: 2942.5, y: 320.5 }, angle: 65, powerRange: [2, 2], wind: 7, windAngle: 100, direction: 1 },
+    ],
+  },
 }
 
 export function mapDeltaToModelUnits(delta: number, imagePixels: number, calibration: MapCalibration): number {
